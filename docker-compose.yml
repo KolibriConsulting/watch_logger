@@ -1,0 +1,24 @@
+services:
+  watch-logger:
+    build: .
+    restart: unless-stopped
+    environment:
+      APP_PORT: ${APP_PORT:-3000}
+      DOCKER_SOCKET: /var/run/docker.sock
+      DOCKER_WATCHED_CONTAINERS: ${DOCKER_WATCHED_CONTAINERS}
+      DOCKER_POLL_INTERVAL_MS: ${DOCKER_POLL_INTERVAL_MS:-30000}
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASS: ${SMTP_PASS}
+      SMTP_FROM: ${SMTP_FROM}
+      ALERT_EMAIL_TO: ${ALERT_EMAIL_TO}
+      JIRA_BASE_URL: ${JIRA_BASE_URL}
+      JIRA_USER: ${JIRA_USER}
+      JIRA_API_TOKEN: ${JIRA_API_TOKEN}
+      JIRA_PROJECT_KEY: ${JIRA_PROJECT_KEY:-OPS}
+      ERROR_DEDUP_TTL_MS: ${ERROR_DEDUP_TTL_MS:-3600000}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    ports:
+      - "${APP_PORT:-3000}:${APP_PORT:-3000}"
